@@ -1,0 +1,257 @@
+:root {
+  /* 🌲 Forest color system */
+  --bg-start: #c8e6c9;
+  --bg-end: #e8f5e9;
+
+  --primary: #1b5e20;
+  --accent: #66bb6a;
+  --accent-soft: #a5d6a7;
+  --muted: #4e6f55;
+
+  --glass: rgba(255,255,255,0.62);
+  --glass-strong: rgba(255,255,255,0.82);
+
+  --radius: 22px;
+  --card-shadow: 0 14px 34px rgba(27,94,32,0.18);
+  --elev-shadow: 0 20px 50px rgba(27,94,32,0.25);
+
+  --motion: 240ms cubic-bezier(.2,.9,.2,1);
+  --max-width: 1100px;
+}
+
+/* =======================
+   Base reset
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1b3b26;
+
+  /* 🌿 KEEP background */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.35)),
+    url('/background1.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--bg-end);
+
+  overflow-x: hidden;
+}
+
+/* =======================
+   🌞 Sunlight overlay
+======================= */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.35), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.25), transparent 45%);
+  animation: sunlight 14s ease-in-out infinite alternate;
+}
+
+@keyframes sunlight {
+  0% { opacity: .5; }
+  100% { opacity: .85; }
+}
+
+/* =======================
+   🌫 Forest mist
+======================= */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.18), transparent 60%);
+  animation: mistMove 40s linear infinite;
+}
+
+@keyframes mistMove {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(10%); }
+}
+
+/* =======================
+   Layout helpers
+======================= */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.content-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.75),
+    rgba(255,255,255,0.55)
+  );
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px) saturate(130%);
+  border: 1px solid rgba(27,94,32,0.25);
+  animation: popIn 420ms ease-out;
+}
+
+/* =======================
+   Typography
+======================= */
+h1, h2, h3 {
+  color: var(--primary);
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* =======================
+   🌿 Interactive buttons
+======================= */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  transition:
+    transform var(--motion),
+    box-shadow var(--motion),
+    background 300ms ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--elev-shadow);
+}
+
+/* =======================
+   🌱 Card life effect
+======================= */
+.pet-card,
+.content-glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.pet-card::after,
+.content-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,255,255,0.35),
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 1s var(--motion);
+}
+
+.pet-card:hover::after,
+.content-glass:hover::after {
+  transform: translateX(120%);
+}
+
+/* =======================
+   🍃 Floating leaves
+======================= */
+.leaf {
+  position: fixed;
+  top: -10%;
+  font-size: 20px;
+  opacity: 0.4;
+  animation: leafFall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateX(120px) translateY(120vh) rotate(360deg);
+  }
+}
+
+/* =======================
+   Focus & accessibility
+======================= */
+:focus-visible {
+  outline: 3px solid rgba(102,187,106,0.45);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* =======================
+   Animations
+======================= */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =======================
+   Reduced motion
+======================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  body {
+    background-attachment: scroll;
+  }
+}
+
+/* =======================
+   Responsive
+======================= */
+@media (max-width: 760px) {
+  .container {
+    padding: 28px 16px;
+  }
+
+  :root {
+    --radius: 18px;
+  }
+
+  body {
+    background-position: top center;
+  }
+}

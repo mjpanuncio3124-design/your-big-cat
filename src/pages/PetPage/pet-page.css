@@ -1,0 +1,155 @@
+.pet-page {
+  padding-top: 40px;
+}
+
+.pet-hub {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 30px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+}
+
+.plinth {
+  position: relative;
+}
+
+.pet-surface {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #c8e6c9, #81c784);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--elev-shadow);
+}
+
+.stage-emoji {
+  font-size: 5rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.plinth-shadow {
+  width: 140px;
+  height: 24px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 50%;
+  margin: 14px auto 0;
+}
+
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pet-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pet-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #a5d6a7;
+  color: #1b5e20;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stats-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  flex: 1;
+  min-width: 200px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.progress__track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(27,94,32,0.15);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, #66bb6a, #2e7d32);
+}
+
+.progress__label {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  color: var(--primary);
+}
+
+.mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(102,187,106,0.25);
+  color: var(--primary);
+}
+
+.history {
+  margin-top: 10px;
+}
+
+.history-title {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.history ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.action-bar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.big-bond-btn {
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #81c784, #388e3c);
+  border: none;
+  color: white;
+  font-weight: 700;
+}
+
+.name-input {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(27,94,32,0.3);
+}
